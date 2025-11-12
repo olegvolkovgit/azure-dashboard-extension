@@ -1,0 +1,53 @@
+{
+    "manifestVersion": 1,
+    "id": "chrome-extension-devops",
+    "name": "Chrome Extension DevOps Tools",
+    "publisher": "echo2954",
+    "version": "0.0.28",
+    "targets": [{ "id": "Microsoft.VisualStudio.Services" }],
+    "categories": ["Azure Boards"],
+    "description": "CI/CD tasks and dashboard for Chrome Extension (MV3)",
+    "icons": { "default": "images/icon.png" },
+    "files": [{ "path": "dist", "addressable": true }],
+    "contributions": [
+      {
+        "id": "chrome-extension-dashboard",
+        "type": "ms.vss-web.hub",
+        "description": "Chrome Extension Dashboard",
+        "targets": ["ms.vss-work-web.work-hub-group"],
+        "properties": {
+          "uri": "dist/dashboard.html",
+          "name": "Chrome Extension Dashboard",
+          "title": "Chrome Extension Dashboard",
+          "groupId": "actions",
+          "icon": {
+            "dark": "images/icon.png",
+            "light": "images/icon.png"
+          },
+          "order": 99
+        }
+      },
+      { 
+      "id": "chrome-build-task", 
+      "type": "ms.azure-pipelines.task", 
+      "targets": ["ms.azure-pipelines-agent.job-task"], 
+      "properties": { "name": "Chrome Build Task" },
+      "path": "module/tasks/build/build.task.json"
+      },
+      { 
+        "id": "chrome-e2e-task", 
+        "type": "ms.azure-pipelines.task", 
+        "targets": ["ms.azure-pipelines-agent.job-task"], 
+        "properties": { "name": "Chrome E2E Task" },
+        "path": "module/tasks/e2e/endToEnd.task.json"
+      },
+      { 
+        "id": "chrome-publish-task", 
+        "type": "ms.azure-pipelines.task", 
+        "targets": ["ms.azure-pipelines-agent.job-task"], 
+        "properties": { "name": "Chrome Publish Task" },
+        "path": "module/tasks/publish/publish.task.json"
+      }
+    ]
+  }
+  

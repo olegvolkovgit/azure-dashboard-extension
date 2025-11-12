@@ -1,0 +1,36 @@
+{
+    "name": "azure-devops-tool",
+    "version": "1.0.0",
+    "description": "azureDevops handler tool",
+    "type": "module",
+    "main": "app.js",
+    "author": "Oleh Volkov",
+    "license": "ISC",
+    "dependencies": {
+        "adm-zip": "^0.5.16",
+        "azure-devops-extension-api": "^4.263.0",
+        "azure-devops-extension-sdk": "^4.2.0",
+        "azure-devops-node-api": "^15.1.1",
+        "azure-pipelines-task-lib": "^5.2.1",
+        "express": "^4.18.2",
+        "vss-web-extension-sdk": "^1.101.0"
+    },
+    "devDependencies": {
+        "@types/adm-zip": "^0.5.7",
+        "copy-webpack-plugin": "^11.0.0",
+        "nodemon": "^3.1.10",
+        "ts-loader": "^9.5.4",
+        "ts-node": "^10.9.2",
+        "typescript": "^5.9.3",
+        "webpack": "^5.102.1",
+        "webpack-cli": "^6.0.1",
+        "webpack-dev-server": "^5.2.2"
+    },
+    "scripts": {
+        "start": "node index.js",
+        "build": "webpack --mode production",
+        "build:dev": "webpack --mode development",
+        "start:devserver": "webpack serve --config webpack.config.js --mode development",
+        "publish": "npm run build && npx tfx extension create --manifest-globs vss-extension.json --rev-version"
+    }
+}

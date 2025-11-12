@@ -1,0 +1,38 @@
+body {
+  font-family: system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif;
+  margin: 16px;
+}
+#app {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 12px;
+}
+.card {
+  border: 1px solid #ddd;
+  border-radius: 6px;
+  padding: 12px;
+  background: #fff;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.card h3 {
+  margin: 0 0 4px 0;
+  font-size: 16px;
+}
+.btn {
+  display: inline-block;
+  padding: 6px 10px;
+  border-radius: 4px;
+  background: #0078d4;
+  color: #fff;
+  text-decoration: none;
+  font-size: 14px;
+  text-align: center;
+}
+.btn[disabled] {
+  background: #aaa;
+  color: #eee;
+  pointer-events: none;
+}
+

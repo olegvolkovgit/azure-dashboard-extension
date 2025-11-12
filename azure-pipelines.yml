@@ -1,0 +1,57 @@
+trigger:
+  branches:
+    include:
+      - develop
+      - master
+
+pool:
+  vmImage: ubuntu-latest
+
+steps:
+  - script: |
+      echo "==> Pipeline started"
+      echo "Branch: $(Build.SourceBranch)"
+      echo "BranchName: $(Build.SourceBranchName)"
+      echo "Commit: $(Build.SourceVersion)"
+    displayName: Log: pipeline context
+
+  - task: NodeTool@0
+    displayName: Use Node.js 18.x
+    inputs:
+      versionSpec: '18.x'
+
+  - script: |
+      echo "==> Node version"
+      node -v || echo "node not yet installed"
+      npm -v || echo "npm not yet installed"
+      echo "<== Node version logged"
+    displayName: Log: node and npm versions
+
+  - script: |
+      echo "==> Install dependencies"
+      npm ci || npm install --no-audit --no-fund
+      echo "<== Dependencies installed"
+    displayName: Install dependencies
+
+  # Build for develop
+  - script: |
+      echo "==> Build (develop) start"
+      npx webpack --version || true
+      npx webpack --mode development
+      echo "<== Build (develop) done"
+    displayName: Build (develop)
+    condition: eq(variables['Build.SourceBranchName'], 'develop')
+
+  # Build for master
+  - script: |
+      echo "==> Build (master) start"
+      npx webpack --version || true
+      npx webpack --mode production
+      echo "<== Build (master) done"
+    displayName: Build (master)
+    condition: eq(variables['Build.SourceBranchName'], 'master')
+
+  - script: |
+      echo "<== Pipeline completed"
+    displayName: Log: pipeline completed
+
